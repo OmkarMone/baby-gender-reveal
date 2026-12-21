@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baby name reveal</title>
-<meta name="claude:search" content="A family baby name reveal game for phones. Players enter a passcode, answer five light prediction questions about the baby, guess his name, and send their answers to the host as a code. The host unlocks a dashboard with a tally of answers and name guesses, then taps a sealed envelope that opens with music and confetti. Bright marigold party look with bunting, also known as a baby shower guessing game or name reveal party game.">
+<title>Baby gender reveal</title>
+<meta name="claude:search" content="A family baby gender reveal game for phones. Players enter a passcode, answer five light prediction questions about the baby, guess boy or girl, and send their answers to the host as a code. The host unlocks a dashboard with a tally of answers and guesses, then taps a sealed envelope that opens with music and confetti. Bright marigold party look with bunting, also known as a baby shower guessing game or boy or girl reveal party game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -97,7 +97,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
 .env { position: relative; width: min(280px, 72vw); aspect-ratio: 3 / 2; perspective: 900px; flex: none; }
 .env.mini { width: 170px; }
 .env-back, .env-front, .flap { position: absolute; inset: 0; border-radius: 10px; }
-.env-back { background: var(--coral-deep); }
+.env-back { background: #1D1145; }
 .letter {
   position: absolute; left: 6%; right: 6%; top: 8%; height: 84%; z-index: 1;
   background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.18);
@@ -105,11 +105,11 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visib
   padding: 8px; text-align: center; overflow: hidden;
 }
 .letter small { font-weight: 700; font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-.letter b { font: 800 2rem/1 var(--font-display); color: var(--coral-deep); overflow-wrap: anywhere; }
-.env-front { z-index: 2; background: var(--coral); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
+.letter b { font: 800 2rem/1 var(--font-display); color: var(--ink); overflow-wrap: anywhere; }
+.env-front { z-index: 2; background: #3B2A7A; clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); }
 .env-front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.12), transparent 60%); }
 .flap {
-  z-index: 3; height: 60%; bottom: auto; background: #F77A9B;
+  z-index: 3; height: 60%; bottom: auto; background: #52409A;
   clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .45s ease-in;
 }
 .seal {
@@ -162,7 +162,9 @@ button.env { border: 0; background: none; padding: 0; cursor: pointer; }
 .bar-row .n { font: 800 1.1rem var(--font-display); font-variant-numeric: tabular-nums; }
 .bar { grid-column: 1 / -1; height: 10px; border-radius: 10px; background: var(--line); overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: 10px; background: var(--teal); }
-.bar.guess i { background: var(--coral); }
+.bar.girl i { background: var(--coral); }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pick .opt { text-align: center; font: 800 1.6rem var(--font-display); padding: 22px 8px; }
 .qblock { border-top: 2px dashed var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 details { border: 2px solid var(--line); border-radius: 14px; background: #fff; }
 summary { cursor: pointer; padding: 12px 14px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; list-style: none; }
@@ -203,31 +205,31 @@ details .inner div b { display: block; font-size: .85rem; color: var(--ink-soft)
 /* ---------- Question bank: 18 family predictions, no pregnancy questions ---------- */
 const QUESTIONS = [
   { id: 1,  q: "Who will the baby look like most?", o: ["Ankita", "Dad", "A mini Anvika", "One of the grandparents"] },
-  { id: 2,  q: "What will Anvika teach him first?", o: ["Her best dance moves", "Funny faces", "How to get an extra treat", "How to share toys (eventually)"] },
-  { id: 3,  q: "What will his first word be?", o: ["Mama", "Papa", "Didi", "No!"] },
-  { id: 4,  q: "Which sport will he fall for first?", o: ["Cricket", "Football", "Swimming", "Badminton"] },
-  { id: 5,  q: "Who will spoil him the most?", o: ["The grandparents", "Anvika", "Dad", "Aunts and uncles"] },
-  { id: 6,  q: "Whose personality will he get?", o: ["Calm like Ankita", "Playful like Dad", "Bold like Anvika", "Completely his own"] },
-  { id: 7,  q: "What kind of sleeper will he be?", o: ["Night owl", "Up with the sun", "Sleeps through anything", "Naps anywhere, any time"] },
-  { id: 8,  q: "What will his favourite food be?", o: ["Dal chawal", "Mangoes", "Roti with ghee", "Ice cream"] },
-  { id: 9,  q: "What will he call Anvika?", o: ["Didi", "Anvi", "Her full name, loudly", "A nickname only he uses"] },
-  { id: 10, q: "How much hair will he arrive with?", o: ["A full head of hair", "A little fuzz", "Bald and beautiful", "Curls already"] },
-  { id: 11, q: "What will he grow up to be?", o: ["Doctor", "Engineer", "Cricketer", "Artist or musician"] },
-  { id: 12, q: "Who will make him laugh the most?", o: ["Anvika", "Dad", "Ankita", "The grandparents"] },
+  { id: 2,  q: "What will Anvika teach the baby first?", o: ["Her best dance moves", "Funny faces", "How to get an extra treat", "How to share toys (eventually)"] },
+  { id: 3,  q: "What will the baby's first word be?", o: ["Mama", "Papa", "Didi", "No!"] },
+  { id: 4,  q: "Which sport will the baby fall for first?", o: ["Cricket", "Football", "Swimming", "Badminton"] },
+  { id: 5,  q: "Who will spoil the baby the most?", o: ["The grandparents", "Anvika", "Dad", "Aunts and uncles"] },
+  { id: 6,  q: "Whose personality will the baby get?", o: ["Calm like Ankita", "Playful like Dad", "Bold like Anvika", "One of a kind"] },
+  { id: 7,  q: "What kind of sleeper will the baby be?", o: ["Night owl", "Up with the sun", "Sleeps through anything", "Naps anywhere, any time"] },
+  { id: 8,  q: "What will the baby's favourite food be?", o: ["Dal chawal", "Mangoes", "Roti with ghee", "Ice cream"] },
+  { id: 9,  q: "What will the baby call Anvika?", o: ["Didi", "Anvi", "Her full name, loudly", "A brand new nickname"] },
+  { id: 10, q: "How much hair will the baby arrive with?", o: ["A full head of hair", "A little fuzz", "Bald and beautiful", "Curls already"] },
+  { id: 11, q: "What will the baby grow up to be?", o: ["Doctor", "Engineer", "Cricketer", "Artist or musician"] },
+  { id: 12, q: "Who will make the baby laugh the most?", o: ["Anvika", "Dad", "Ankita", "The grandparents"] },
   { id: 13, q: "Which will come first: walking or talking?", o: ["Walking", "Talking", "Both in the same week", "Climbing, before either"] },
-  { id: 14, q: "What will his favourite toy be?", o: ["A ball", "Cars and trucks", "A soft toy", "Whatever Anvika is holding"] },
-  { id: 15, q: "Who will he run to when he is in trouble?", o: ["Ankita", "Dad", "Anvika", "Grandma or Grandpa"] },
-  { id: 16, q: "What will his superpower be?", o: ["A smile nobody can refuse", "Endless energy", "The loudest laugh in the room", "Charming every aunty"] },
-  { id: 17, q: "Which celebration will he love most?", o: ["Diwali", "Holi", "Raksha Bandhan with Anvika", "His own birthday"] },
-  { id: 18, q: "Who will be the boss: Anvika or her little brother?", o: ["Anvika, always", "Little brother", "They will team up against the parents", "Depends on the day"] }
+  { id: 14, q: "What will the baby's favourite toy be?", o: ["A ball", "Cars and trucks", "A soft toy", "Whatever Anvika is holding"] },
+  { id: 15, q: "Who will the baby run to when in trouble?", o: ["Ankita", "Dad", "Anvika", "Grandma or Grandpa"] },
+  { id: 16, q: "What will the baby's superpower be?", o: ["A smile nobody can refuse", "Endless energy", "The loudest laugh in the room", "Charming every aunty"] },
+  { id: 17, q: "Which celebration will the baby love most?", o: ["Diwali", "Holi", "Birthdays", "Any day with sweets"] },
+  { id: 18, q: "Who will be the boss: Anvika or the baby?", o: ["Anvika, always", "The baby", "They will team up against the parents", "Depends on the day"] }
 ];
 const QMAP = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
-const PER_PLAYER = 5, STORE_KEY = "nameReveal.v1";
+const PER_PLAYER = 5, STORE_KEY = "genderReveal.v1";
 const CFG = window.REVEAL_CONFIG;
 
 /* ---------- State (kept in this browser; survives page reloads) ---------- */
-let state = { v: 1, screen: "gate", name: "", qs: [], ans: {}, idx: 0, guess: "", sent: false, players: [] };
-let hostName = null;      // decrypted baby name, in memory only, host only
+let state = { v: 2, screen: "gate", name: "", qs: [], ans: {}, idx: 0, guess: "", sent: false, players: [] };
+let hostName = null;      // decrypted answer ("boy" or "girl"), in memory only, host only
 let revealed = false;
 const app = document.getElementById("app");
 
@@ -253,7 +255,7 @@ const sounds = { music: new Audio("musicbox.wav"), chime: new Audio("chime.mp3")
 sounds.music.loop = true;
 for (const a of Object.values(sounds)) a.preload = "auto";
 let muted = false;
-try { muted = localStorage.getItem("nameReveal.muted") === "1"; } catch (e) {}
+try { muted = localStorage.getItem("genderReveal.muted") === "1"; } catch (e) {}
 const MUSIC_SCREENS = ["who", "quiz", "guess"];
 function play(name) {
   if (muted) return;
@@ -275,7 +277,7 @@ function drawMute() {
 }
 muteBtn.addEventListener("click", () => {
   muted = !muted;
-  try { localStorage.setItem("nameReveal.muted", muted ? "1" : "0"); } catch (e) {}
+  try { localStorage.setItem("genderReveal.muted", muted ? "1" : "0"); } catch (e) {}
   if (muted) sounds.reveal.pause();
   drawMute(); syncMusic();
 });
@@ -306,23 +308,24 @@ function readCodes(text) {
       const d = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(b32dec(m[1])));
       const q = d.q.filter(x => Array.isArray(x) && QMAP[x[0]] && (typeof x[1] === "string" || QMAP[x[0]].o[x[1]] != null))
         .map(x => [x[0], typeof x[1] === "string" ? x[1].slice(0, 60) : x[1]]);
-      if (typeof d.n !== "string" || !d.n.trim() || typeof d.g !== "string") throw 0;
-      found.push({ n: d.n.trim().slice(0, 40), q, g: d.g.trim().slice(0, 40), t: Number(d.t) || 0 });
+      if (typeof d.n !== "string" || !d.n.trim() || !GUESS[d.g]) throw 0;
+      found.push({ n: d.n.trim().slice(0, 40), q, g: d.g, t: Number(d.t) || 0 });
     } catch (e) { bad++; }
   }
   return { found, bad };
 }
+const GUESS = { boy: "Boy", girl: "Girl" };
 const norm = s => String(s).trim().toLowerCase().replace(/\s+/g, " ");
 const answerText = (id, a) => typeof a === "string" ? a : QMAP[id].o[a];
 function myEntry() {
-  return { n: state.name.trim(), q: state.qs.map(id => [id, state.ans[id]]), g: state.guess.trim(), t: Math.floor(Date.now() / 1000) };
+  return { n: state.name.trim(), q: state.qs.map(id => [id, state.ans[id]]), g: state.guess, t: Math.floor(Date.now() / 1000) };
 }
 
 /* ---------- Screens ---------- */
 function envelope(cls, name) {
   return [
     h("span", { class: "env-back" }),
-    h("span", { class: "letter" }, h("small", {}, "His name is"), h("b", {}, name || "")),
+    h("span", { class: "letter" }, h("small", {}, "It's a"), h("b", {}, name || "")),
     h("span", { class: "env-front" }), h("span", { class: "flap" }), h("span", { class: "seal" }, "?")
   ];
 }
@@ -339,10 +342,10 @@ function gate() {
     h("button", { class: "btn", type: "submit" }, "Come in"));
   return [
     h("section", { class: "hero" },
-      h("p", { class: "eyebrow" }, "Ankita is expecting a baby boy"),
-      h("h1", {}, "Anvika is getting a ", h("span", {}, "little brother")),
+      h("p", { class: "eyebrow" }, "Ankita is expecting a baby"),
+      h("h1", {}, "Is Anvika getting a ", h("span", {}, "brother or a sister?")),
       h("div", { class: "env", "aria-hidden": "true" }, envelope()),
-      h("p", {}, "His name is sealed in this envelope. Answer five questions, make your guess, and wait for the host to open it.")),
+      h("p", {}, "The answer is sealed in this envelope. Answer five questions, make your guess, and wait for the host to open it.")),
     form,
     h("button", { class: "link", type: "button", onclick: () => go("hostpin") }, "Host entrance")
   ];
@@ -372,7 +375,7 @@ function quiz() {
   const next = h("button", { class: "btn", type: "button", onclick: () => {
     play("chime");
     if (state.idx < state.qs.length - 1) { state.idx++; go("quiz"); } else go("guess");
-  } }, state.idx < state.qs.length - 1 ? "Next question" : "On to the name guess");
+  } }, state.idx < state.qs.length - 1 ? "Next question" : "On to the big guess");
   const other = h("input", { type: "text", id: "own-answer", maxlength: "40", placeholder: "Or write your own answer", value: typeof cur === "string" ? cur : "" });
   const buttons = q.o.map((text, i) => h("button", { class: "opt" + (cur === i ? " sel" : ""), type: "button", "aria-pressed": String(cur === i), onclick: () => {
     state.ans[id] = i; other.value = ""; save(); play("chime"); refresh();
@@ -398,27 +401,31 @@ function quiz() {
 }
 
 function guess() {
-  const input = h("input", { type: "text", id: "name-guess", maxlength: "30", autocomplete: "off", placeholder: "Your guess", value: state.guess, oninput: e => { state.guess = e.target.value; save(); btn.disabled = !state.guess.trim(); } });
   const btn = h("button", { class: "btn coral", type: "submit" }, "Seal my guess");
-  btn.disabled = !state.guess.trim();
-  return [h("form", { class: "card", onsubmit: e => { e.preventDefault(); if (!state.guess.trim()) return; play("chime"); state.sent = false; go("send"); } },
+  const picks = Object.entries(GUESS).map(([k, label]) => h("button", { class: "opt", type: "button", onclick: () => { state.guess = k; save(); play("chime"); refresh(); } }, label));
+  function refresh() {
+    picks.forEach((b, i) => { const on = Object.keys(GUESS)[i] === state.guess; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", String(on)); });
+    btn.disabled = !GUESS[state.guess];
+  }
+  refresh();
+  return [h("form", { class: "card", onsubmit: e => { e.preventDefault(); if (!GUESS[state.guess]) return; play("chime"); state.sent = false; go("send"); } },
     h("div", { class: "env mini", "aria-hidden": "true", style: "align-self:center" }, envelope()),
     h("p", { class: "eyebrow" }, "The big one"),
-    h("h2", {}, "What do you think his name is?"),
-    h("label", { for: "name-guess" }, "Write down one name"), input,
+    h("h2", {}, "Boy or girl? What do you think?"),
+    h("div", { class: "pick" }, picks),
     btn,
     h("button", { class: "link", type: "button", onclick: () => { state.idx = state.qs.length - 1; go("quiz"); } }, "Back to my questions"))];
 }
 
 function send() {
   const code = makeCode(myEntry());
-  const message = "My answers for the baby name game (from " + state.name.trim() + "):\n" + code;
+  const message = "My answers for the baby reveal game (from " + state.name.trim() + "):\n" + code;
   const status = h("p", { class: "ok", role: "status" });
   const box = h("textarea", { id: "my-code", readonly: true, rows: "4", "aria-label": "Your answer code" }); box.value = code;
   if (state.sent) return [h("section", { class: "card" },
     h("p", { class: "eyebrow" }, "All done, " + state.name.trim()),
     h("h2", {}, "Your guess is in. Now we wait for the envelope."),
-    h("p", {}, "You guessed ", h("strong", {}, state.guess.trim()), ". The host opens the envelope when everyone has played."),
+    h("p", {}, "You guessed ", h("strong", {}, GUESS[state.guess]), ". The host opens the envelope when everyone has played."),
     h("button", { class: "btn ghost", type: "button", onclick: () => { state.sent = false; go("send"); } }, "Show my answer code again"),
     h("button", { class: "link", type: "button", onclick: () => { state.idx = 0; state.sent = false; go("quiz"); } }, "Change my answers"))];
   return [h("section", { class: "card" },
@@ -442,7 +449,7 @@ function hostpin() {
     e.preventDefault();
     const name = Seal.open(CFG, input.value);
     if (name == null) { err.textContent = "That PIN is not right. Only the host can open the dashboard."; return; }
-    hostName = name.trim(); go("dash");
+    hostName = name.trim(); if (!GUESS[hostName]) { err.textContent = "The sealed answer could not be read."; hostName = null; return; } go("dash");
   } },
     h("p", { class: "eyebrow" }, "Host only"),
     h("h2", {}, "Unlock the dashboard"),
@@ -452,10 +459,10 @@ function hostpin() {
 }
 
 const EXAMPLES = [
-  { n: "Nani (example)", q: [[1, 0], [3, 2], [5, 0], [8, 1], [17, 2]], g: "Aarav", t: 1, ex: true },
-  { n: "Rohan Mama (example)", q: [[4, 0], [3, 3], [5, 0], [11, 2], [18, 2]], g: "Vihaan", t: 2, ex: true },
-  { n: "Priya Masi (example)", q: [[1, 2], [4, 0], [9, 0], [12, 0], [17, 2]], g: "Aarav", t: 3, ex: true },
-  { n: "Dadi (example)", q: [[2, 0], [3, 2], [8, "Kheer"], [15, 3], [18, 0]], g: "Kabir", t: 4, ex: true }
+  { n: "Nani (example)", q: [[1, 0], [3, 2], [5, 0], [8, 1], [17, 0]], g: "girl", t: 1, ex: true },
+  { n: "Rohan Mama (example)", q: [[4, 0], [3, 3], [5, 0], [11, 2], [18, 2]], g: "boy", t: 2, ex: true },
+  { n: "Priya Masi (example)", q: [[1, 2], [4, 0], [9, 0], [12, 0], [17, 0]], g: "boy", t: 3, ex: true },
+  { n: "Dadi (example)", q: [[2, 0], [3, 2], [8, "Kheer"], [15, 3], [18, 0]], g: "girl", t: 4, ex: true }
 ];
 
 function barRow(label, n, max, who, cls) {
@@ -485,13 +492,10 @@ function dash() {
     h("label", { for: "paste-codes", class: "soft" }, "Paste what players sent you. A player who sends again replaces their earlier answers."),
     paste, h("button", { class: "btn", type: "submit" }, "Add to the tally"), h("p", { class: "ok", id: "add-status", role: "status" }), status);
 
-  // name guess tally
-  const groups = new Map();
-  for (const p of P) { const k = norm(p.g); if (!k) continue; if (!groups.has(k)) groups.set(k, { label: p.g, who: [] }); groups.get(k).who.push(p.n); }
-  const gl = [...groups.values()].sort((a, b) => b.who.length - a.who.length);
-  const gmax = Math.max(1, ...gl.map(g => g.who.length));
-  const guessCard = h("section", { class: "card" }, h("h3", {}, "Name guesses"),
-    gl.length ? h("div", { class: "tally" }, gl.map(g => barRow(g.label, g.who.length, gmax, g.who.join(", "), "guess")))
+  // boy or girl tally
+  const gl = Object.keys(GUESS).map(k => ({ k, label: GUESS[k], who: P.filter(p => p.g === k).map(p => p.n) }));
+  const guessCard = h("section", { class: "card" }, h("h3", {}, "Boy or girl guesses"),
+    P.length ? h("div", { class: "tally" }, gl.map(g => barRow("Team " + g.label, g.who.length, P.length, g.who.join(", "), g.k)))
       : h("p", { class: "empty" }, "No guesses yet. They appear here as you add answer codes."));
 
   // question tally
@@ -513,10 +517,10 @@ function dash() {
   // players
   const playerCard = h("section", { class: "card" }, h("h3", {}, "Players"),
     P.length ? P.map(p => h("details", {},
-      h("summary", {}, h("span", {}, p.n), h("span", {}, p.g)),
+      h("summary", {}, h("span", {}, p.n), h("span", {}, GUESS[p.g])),
       h("div", { class: "inner" },
         p.q.map(([id, a]) => h("div", {}, h("b", {}, QMAP[id].q), answerText(id, a), typeof a === "string" ? h("span", { class: "tag" }, "own answer") : null)),
-        h("div", {}, h("b", {}, "Name guess"), p.g),
+        h("div", {}, h("b", {}, "Guess"), GUESS[p.g]),
         h("button", { class: "btn ghost small", type: "button", onclick: () => { state.players = state.players.filter(x => x !== p); save(); render(); } }, "Remove " + p.n))))
       : h("p", { class: "empty" }, "Nobody has been added yet."));
 
@@ -540,7 +544,7 @@ function dash() {
       h("h2", {}, "Everyone's answers and guesses"),
       h("div", { class: "chips" },
         h("div", { class: "chip" }, h("b", {}, P.length), P.length === 1 ? "player" : "players"),
-        h("div", { class: "chip" }, h("b", {}, gl.length), gl.length === 1 ? "different name" : "different names"))),
+        gl.map(g => h("div", { class: "chip" }, h("b", {}, g.who.length), "say " + g.label.toLowerCase())))),
     addForm, guessCard, qCard, playerCard, tools,
     h("button", { class: "btn coral", type: "button", onclick: () => { revealed = false; go("stage"); } }, "Go to the sealed envelope"),
     h("button", { class: "link", type: "button", onclick: () => { hostName = null; go("gate"); } }, "Lock the dashboard")
@@ -550,14 +554,14 @@ function dash() {
 function stage() {
   const hint = h("h2", {}, "Tap the envelope to open it");
   const after = h("div", {});
-  const env = h("button", { class: "env", type: "button", "aria-label": "Open the sealed envelope" }, envelope("", hostName));
+  const env = h("button", { class: "env", type: "button", "aria-label": "Open the sealed envelope" }, envelope("", GUESS[hostName] + "!"));
   function showAfter() {
-    const winners = state.players.filter(p => !p.ex && norm(p.g) === norm(hostName)).map(p => p.n);
-    hint.textContent = "Welcome, little brother";
+    const winners = state.players.filter(p => !p.ex && p.g === hostName).map(p => p.n);
+    hint.textContent = "Anvika is getting a little " + (hostName === "boy" ? "brother" : "sister");
     after.className = "after";
     after.replaceChildren(
-      h("p", { class: "bigname" }, hostName),
-      h("p", {}, winners.length ? "Guessed it: " + winners.join(", ") : state.players.some(p => !p.ex) ? "Nobody guessed it. The secret was safe." : "Anvika's little brother has a name."),
+      h("p", { class: "bigname" }, "It's a " + hostName + "!"),
+      h("p", {}, winners.length ? "Guessed right: " + winners.join(", ") : state.players.some(p => !p.ex) ? "Nobody guessed right. The secret was safe." : "The secret is out."),
       h("div", { class: "row", style: "width:100%" },
         h("button", { class: "btn ghost", type: "button", onclick: () => { stopConfetti(); sounds.reveal.pause(); revealed = false; render(); } }, "Seal it again"),
         h("button", { class: "btn ghost", type: "button", onclick: () => { stopConfetti(); sounds.reveal.pause(); go("dash"); } }, "Back to dashboard")));
@@ -593,7 +597,7 @@ let parts = [], raf = 0;
 function startConfetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const dpr = Math.min(2, devicePixelRatio || 1), W = cv.width = innerWidth * dpr, H = cv.height = innerHeight * dpr;
-  const colors = ["#FFC43D", "#F2547D", "#0B8793", "#FFF7E6", "#7C5CFF"];
+  const colors = hostName === "girl" ? ["#F2547D", "#FF9DB8", "#FFC43D", "#FFF7E6"] : ["#2F8FE8", "#8CCBFF", "#FFC43D", "#FFF7E6"];
   parts = Array.from({ length: 180 }, (_, i) => ({
     x: W / 2 + (Math.random() - .5) * W * .3, y: H * .45, vx: (Math.random() - .5) * 16 * dpr, vy: -(6 + Math.random() * 16) * dpr,
     s: (5 + Math.random() * 7) * dpr, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: colors[i % colors.length], round: i % 4 === 0
@@ -616,9 +620,9 @@ function stopConfetti() { cancelAnimationFrame(raf); cx.clearRect(0, 0, cv.width
 
 /* ---------- Boot: restore from a live update, else from this browser ---------- */
 function start(data) {
-  let saved = data && data.v === 1 ? data : null;
+  let saved = data && data.v === 2 ? data : null;
   if (!saved) try { saved = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) {}
-  if (saved && saved.v === 1) state = Object.assign(state, saved);
+  if (saved && saved.v === 2) state = Object.assign(state, saved);
   if (!Array.isArray(state.players)) state.players = [];
   window.claude?.hot?.snapshot?.(() => state);
   drawMute(); render();

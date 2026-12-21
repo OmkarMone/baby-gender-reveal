@@ -1,7 +1,7 @@
 // Generated. Holds hashes and ciphertext only: no passcode, PIN or name in plain text.
 window.REVEAL_CONFIG = {
-  "salt": "7d3060f435c8c252",
-  "pass": "2b8f3750c4b63de8aa5c4c645697c9e411fe454fe9336c322eccb35cf1b57e12",
-  "check": "a4d05c8f6d0bf36cff2641833aa2be6ec83af53b6e24893f677dd1672159aed8",
-  "cipher": "f4cac463f9f9146c3c0bf6a3b1ed527b9e5e8981838b03530ee482a7611754f16a297fda9ae0ac5b"
+  "salt": "72badd5c9884c9df",
+  "pass": "715d29d293898636510da5a3231c88a12c3d22b97515387995415da21e7a13fd",
+  "check": "a6bb787af16f5c831a87444847984edb046aeec59190ed52aa190a84114fa6c5",
+  "cipher": "6fd698c0a4e9a9873c17ce2607cc114675d18e6e4ed711c4ffea8f567164a1f50a69b3f8a87d29c4"
 };
