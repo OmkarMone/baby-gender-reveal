@@ -1,2 +1,2 @@
-# baby-name-reveal
-This is a small game created for name reveal
+# baby-gender-reveal
+This is a small game created for gender reveal
